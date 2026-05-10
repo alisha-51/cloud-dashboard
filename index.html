@@ -2,40 +2,102 @@
 <html>
 <head>
     <title>Cloud Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body style="margin:0; font-family:Arial; background:linear-gradient(135deg,#0f172a,#1e293b); color:white; text-align:center;">
 
-<h1 style="margin-top:120px; font-size:40px;">☁️ Cloud-Based Analytics Dashboard</h1>
-<p style="font-size:18px;">Analyze Data • Visualize Insights • Cloud Ready</p>
+<!-- HOME PAGE -->
+<div id="home">
+    <h1 style="margin-top:120px; font-size:40px;">
+        ☁️ Cloud-Based Analytics Dashboard
+    </h1>
+    <p style="font-size:18px;">Analyze Data • Visualize Insights • Cloud Ready</p>
 
-<div style="margin-top:40px;">
-    <button class="btn" onclick="openPage('AQI')">🌍 AQI</button>
-    <button class="btn" onclick="openPage('Sales')">📈 Sales</button>
-    <button class="btn" onclick="openPage('Traffic')">👥 Traffic</button>
+    <div style="margin-top:40px;">
+        <button class="btn" onclick="showDashboard()">🌍 Enter Dashboard</button>
+    </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="dashboard" style="display:none;">
+
+    <div style="background:#020617; padding:15px;">
+        <h2>Dashboard</h2>
+    </div>
+
+    <div style="margin:10px;">
+        <button class="btn" onclick="goHome()">⬅ Back</button>
+    </div>
+
+    <div>
+        <input id="userInput" placeholder="Enter values (e.g. 10,20,30)" class="input">
+        <button class="btn" onclick="useCustomData()">Analyze</button>
+    </div>
+
+    <div id="loading" style="display:none;">
+        <h3>☁️ Processing Data...</h3>
+    </div>
+
+    <div id="metrics" class="metrics"></div>
+
+    <h3>📈 Line Chart</h3>
+    <canvas id="lineChart"></canvas>
+
+    <h3>📊 Bar Chart</h3>
+    <canvas id="barChart"></canvas>
+
+    <h3>🥧 Pie Chart</h3>
+    <canvas id="pieChart"></canvas>
+
+    <h3>🍩 Doughnut Chart</h3>
+    <canvas id="doughnutChart"></canvas>
+
+    <h3>🕸 Radar Chart</h3>
+    <canvas id="radarChart"></canvas>
+
 </div>
 
 <style>
 .btn{
-    padding:15px 30px;
-    margin:15px;
+    padding:10px 20px;
+    margin:10px;
     border:none;
-    border-radius:10px;
+    border-radius:8px;
     background:#3b82f6;
     color:white;
-    font-size:16px;
     cursor:pointer;
-    transition:0.3s;
 }
-.btn:hover{
-    transform:scale(1.1);
-    background:#2563eb;
+.btn:hover{ transform:scale(1.05); }
+
+.input{
+    padding:10px;
+    border-radius:5px;
+    border:none;
+    width:250px;
+}
+
+canvas{
+    width:80% !important;
+    margin:20px auto;
+    display:block;
+    background:#1e293b;
+    padding:10px;
+    border-radius:10px;
 }
 </style>
 
+<script src="script.js"></script>
+
 <script>
-function openPage(type){
-    window.location.href = "dashboard.html?type=" + type;
+function showDashboard(){
+    document.getElementById("home").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+}
+
+function goHome(){
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("home").style.display = "block";
 }
 </script>
 
