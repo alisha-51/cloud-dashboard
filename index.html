@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Analytics Dashboard</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:linear-gradient(135deg,#0f172a,#1e293b); color:white; text-align:center;">
+
+<h1 style="margin-top:120px; font-size:40px;">☁️ Cloud-Based Analytics Dashboard</h1>
+<p style="font-size:18px;">Analyze Data • Visualize Insights • Cloud Ready</p>
+
+<div style="margin-top:40px;">
+    <button class="btn" onclick="openPage('AQI')">🌍 AQI</button>
+    <button class="btn" onclick="openPage('Sales')">📈 Sales</button>
+    <button class="btn" onclick="openPage('Traffic')">👥 Traffic</button>
+</div>
+
+<style>
+.btn{
+    padding:15px 30px;
+    margin:15px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.btn:hover{
+    transform:scale(1.1);
+    background:#2563eb;
+}
+</style>
+
+<script>
+function openPage(type){
+    window.location.href = "dashboard.html?type=" + type;
+}
+</script>
+
+</body>
+</html>
